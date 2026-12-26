@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /strategy-questionnaire/
+Disallow: /video-intake/
+Disallow: /thank-you/
+
+Sitemap: https://rootedandwrittenco.com/sitemap.xml

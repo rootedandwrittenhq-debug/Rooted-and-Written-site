@@ -1,0 +1,17 @@
+# Netlify headers for drag-and-drop deploys (mirrors netlify.toml)
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://substackcdn.com https://substack-post-media.s3.amazonaws.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+/strategy-questionnaire/*
+  X-Robots-Tag: noindex, nofollow
+
+/video-intake/*
+  X-Robots-Tag: noindex, nofollow
