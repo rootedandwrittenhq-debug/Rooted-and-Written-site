@@ -1,0 +1,21 @@
+name: Bring in new Substack essays
+on:
+  schedule:
+    - cron: "37 16 * * *"   # once a day, 9:37am Arizona time
+  workflow_dispatch:         # adds a "Run workflow" button
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/sync_substack.py
+      - name: Save only when there is a new essay
+        run: |
+          git add press sitemap.xml
+          if git diff --cached --quiet; then echo "No new essays."; exit 0; fi
+          git config user.name "essay-sync"
+          git config user.email "essay-sync@users.noreply.github.com"
+          git commit -m "Add new Place of Escape essay"
+          git push
