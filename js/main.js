@@ -40,6 +40,19 @@
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
+  /* ---------- Demo video: plays while in view, unless motion is reduced ---------- */
+  var demo = document.querySelector(".demo-video");
+  if (demo && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var stopped = false, auto = false;
+    demo.addEventListener("pause", function () { if (!auto) stopped = true; auto = false; });
+    demo.addEventListener("play", function () { stopped = false; });
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        if (!stopped) { var p = demo.play(); if (p && p.catch) p.catch(function () {}); }
+      } else if (!demo.paused) { auto = true; demo.pause(); }
+    }, { threshold: 0.4 }).observe(demo);
+  }
+
   /* ---------- Larger previews (Our Work) ---------- */
   document.querySelectorAll(".js-preview").forEach(function (btn) {
     var dlg = document.getElementById(btn.getAttribute("data-preview"));

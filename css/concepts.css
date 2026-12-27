@@ -138,3 +138,6 @@
 .concept-stage .cs-desktop { max-height: 100%; overflow: hidden; border-radius: 8px; }
 .study-stage { aspect-ratio: 1 / 0.82; }
 .study-stage .cs-desktop { max-height: 100%; overflow: hidden; border-radius: 8px; }
+
+/* Demo video on the home services page */
+.demo-video { display: block; width: 100%; max-width: 30rem; height: auto; margin-inline: auto; border-radius: var(--radius); }
